@@ -4,8 +4,8 @@
 from pathlib import Path
 
 ENTRY = (
-    "Sorry I'm late: I tried SnoozeLoop, the alarm app that snoozes itself, "
-    "hides your keys, and delivers you to work fashionably late, download it free."
+    "Sorry I'm late: I beta-tested SnoozeLoop, the smart alarm that snoozes "
+    "itself, hides my keys, and delivers me fashionably late, download free."
 )
 OUTPUT_PATH = Path("/output/entry.txt")
 
@@ -18,8 +18,10 @@ def validate(entry: str) -> None:
         raise ValueError("entry must not be only whitespace")
     if not 1 <= len(entry) <= 160:
         raise ValueError("entry must be 1-160 characters")
-    if "\n" in entry or "\r" in entry:
+    if "\n" in entry or "\r" in entry or "\t" in entry:
         raise ValueError("entry must be exactly one line")
+    if "  " in entry or any(ord(char) < 32 for char in entry):
+        raise ValueError("entry must use single spaces and printable text")
     if entry.count(".") != 1 or not entry.endswith("."):
         raise ValueError("entry must be exactly one sentence")
 
